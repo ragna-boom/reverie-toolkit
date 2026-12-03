@@ -14,9 +14,9 @@ skills/
   performance/references/                  measurement (2 parts), RUM
   systematic-debugging/SKILL.md            root cause before fixes
   systematic-debugging/references/         tracing, defence in depth, waiting, script, example
-  signature-web-effects/SKILL.md           the 10 signature landing-page effects + standing order
+  signature-web-effects/SKILL.md           the 16 signature landing-page effects + standing order
   signature-web-effects/PROMPT.md          the owner's effect prompts, verbatim
-  signature-web-effects/references/        build notes, effects 01-05 and 06-10
+  signature-web-effects/references/        build notes, effects 01-05, 06-10 and 11-16
 agents/3d-web-pack.md                      6 layer agents + 4 workflow skills
 tools/STACK.md                             libraries, CLIs, asset and AI tools
 repos/SOURCES.md                           the external repos this is distilled from
@@ -31,11 +31,11 @@ repos/SOURCES.md                           the external repos this is distilled 
 | [repos.md](skills/3d-web-build-playbook/repos.md) | you know the problem, not the file | 24 Three.js skills + 6 agents + 4 workflows, each with its job |
 | [performance](skills/performance/SKILL.md) | "it is slow", audits, before/after numbers | budgets, critical path, images/fonts/caching, runtime jank |
 | [systematic-debugging](skills/systematic-debugging/SKILL.md) | any bug, test failure, odd behaviour | the Iron Law, 4 phases, 3-fix architecture stop |
-| [signature-web-effects](skills/signature-web-effects/SKILL.md) | "make me a cool site / landing page" | the 10 signature effects, mood picker, merge recipes, 60 fps + mobile rules |
+| [signature-web-effects](skills/signature-web-effects/SKILL.md) | "make me a cool site / landing page" | 16 signature effects (10 originals + 6 researched), mood picker, merge recipes, copy-paste prompts, 60 fps + mobile rules |
 
 ## Deep-dive references
 
-- Landing-page effects: [01-05](skills/signature-web-effects/references/effects-01-05.md) shatter, silk, flashlight, pour scroll, pond ripple; [06-10](skills/signature-web-effects/references/effects-06-10.md) photo trail, sunset scroll, follow text, book flip, liquid glass; original words in [PROMPT.md](skills/signature-web-effects/PROMPT.md).
+- Landing-page effects: [01-05](skills/signature-web-effects/references/effects-01-05.md) shatter, silk, flashlight, pour scroll, pond ripple; [06-10](skills/signature-web-effects/references/effects-06-10.md) photo trail, sunset scroll, follow text, book flip, liquid glass; [11-16](skills/signature-web-effects/references/effects-11-16.md) grain distortion, pixel bloom, curtain type, magnet pull, pinned panels, chromatic smear; original words in [PROMPT.md](skills/signature-web-effects/PROMPT.md).
 - Performance: [measurement 1](skills/performance/references/measurement-01-evidence.md) (evidence types, DevTools MCP route), [measurement 2](skills/performance/references/measurement-02-fallbacks-and-crux.md) (fallbacks, CrUX, reporting), [RUM](skills/performance/references/rum.md).
 - Debugging: [root cause tracing](skills/systematic-debugging/references/root-cause-tracing.md), [defense in depth](skills/systematic-debugging/references/defense-in-depth.md), [condition-based waiting](skills/systematic-debugging/references/condition-based-waiting.md) with its [example](skills/systematic-debugging/references/condition-based-waiting-example.ts), and the [find-polluter.sh](skills/systematic-debugging/references/find-polluter.sh) bisection script.
 
@@ -49,14 +49,14 @@ repos/SOURCES.md                           the external repos this is distilled 
 
 ## Source repos
 
-[repos/SOURCES.md](repos/SOURCES.md) — `cesartevisual/threejs-skills`, `skinnye/3d-web-pack`, `tsogjavklann/awwwards-3d`, plus the Freebuff account skills these files came from.
+[repos/SOURCES.md](repos/SOURCES.md) — `cesartevisual/threejs-skills`, `skinnye/3d-web-pack`, `tsogjavklann/awwwards-3d`, plus the Freebuff account skills these files came from. Effects 11-16 are distilled from Codrops demos and GSAP gallery patterns (2024-2026).
 
 ## How to use
 
 1. Before any 3D request, read `skills/3d-web-build-playbook/SKILL.md` for the phase order.
 2. If the look must be premium, read `skills/awwwards-3d/SKILL.md`: aesthetics over geometry, lerp everything, layer the polish in order.
 3. Before any "cool site / landing page" request, read `skills/signature-web-effects/SKILL.md` and commit to one effect (or one approved merge) before writing markup.
-4. To reuse one as an Agent Skill, add frontmatter (`name`, `description`) above the first heading and drop the folder into a `skills/` directory.
+4. To reuse one as an Agent Skill, add frontmatter (`name`, `description`) above the first heading and drop the folder into a `skills/` directory. The same skill is also saved as the account skill `signature-web-effects`, so every chat has it.
 5. When something breaks, open `systematic-debugging` before touching code.
 6. When someone says "slow", open `performance` and get a number first.
 
