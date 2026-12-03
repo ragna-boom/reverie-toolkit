@@ -1,19 +1,19 @@
 ---
 name: signature-web-effects
-description: The owner's ten signature landing-page effects (glass shatter, silk page, flashlight, pour scroll, pond ripple, photo trail, sunset scroll, follow text, book flip, liquid glass) with selection rules, merge recipes and the 60fps / slow-phone rules. Use for every "make me a cool site / landing page" request.
+description: The owner's signature landing-page effects — ten originals (glass shatter, silk page, flashlight, pour scroll, pond ripple, photo trail, sunset scroll, follow text, book flip, liquid glass) plus six researched ones (grain distortion, pixel bloom, curtain type, magnet pull, pinned panels, chromatic smear) — with selection rules, merge recipes, copy-paste prompts and the 60fps / slow-phone rules. Use for every "make me a cool site / landing page" request.
 ---
 
 # Signature Web Effects
 
 ## Standing order from the owner
 
-Whenever the owner asks for a *cool site*, *mast landing page*, *killer site* or anything similar **without naming an effect**, do not invent a random look and do not ask which one. Pick **one** effect from the ten below, or merge **two at most** using the approved recipes, and build the entire page around it. Layout, copy, colour, type and motion all serve that one effect.
+Whenever the owner asks for a *cool site*, *mast landing page*, *killer site* or anything similar **without naming an effect**, do not invent a random look and do not ask which one. Pick **one** effect from the sixteen below, or merge **two at most** using the approved recipes, and build the entire page around it. Layout, copy, colour, type and motion all serve that one effect.
 
-If a better version of the same idea already exists on the internet, borrow its technique. The ten below are the default well, not the ceiling.
+If a better version of the same idea already exists on the internet, borrow its technique. The sixteen below are the default well, not the ceiling.
 
 Never stack three or more full-screen effects. Correct dose: one hero effect + one small supporting detail (menu, cursor flourish).
 
-## The ten
+## The sixteen
 
 | # | Effect | One line | Core technique | Cost |
 |---|--------|----------|----------------|------|
@@ -27,17 +27,24 @@ Never stack three or more full-screen effects. Correct dose: one hero effect + o
 | 8 | Follow text | Each headline letter follows the cursor | Split letters + spring lerp, transform only | Low |
 | 9 | Book flip | Each scroll turns the page like a book | CSS 3D rotateY pages + snap | Medium |
 | 10 | Liquid glass | The menu is glass that bends what scrolls under it | backdrop-filter + SVG displacement | Low-Medium |
+| 11 | Grain distortion | Images bend like wet film and grain while you scroll fast | Scroll-velocity vertex bend `sin(uv.x*PI)` + grain pass | High |
+| 12 | Pixel bloom | Image resolves out of chunky pixels | UV flooring + Bayer 4x4 dither, lerped to full res | High |
+| 13 | Curtain type | Headline lines lift from behind a mask | Split lines + `overflow: clip` + `yPercent` stagger | Low |
+| 14 | Magnet pull | Buttons pull toward the cursor, then spring back | Radius check + spring offset on transform | Very low |
+| 15 | Pinned panels | Section sticks while cards slide sideways | `position: sticky` or ScrollTrigger pin + translate | Medium |
+| 16 | Chromatic smear | Hover smears the image like wet paint | Previous-frame decay buffer (`prev * 0.94`) + RGB split | Very high |
 
-Per-effect build notes: `references/effects-01-10.md`.
+Per-effect build notes: `references/effects-01-05.md`, `references/effects-06-10.md`, `references/effects-11-16.md`.
 
 ## Picking one (mood to effect)
 
-- Luxury, editorial, fashion, studio, architecture: 2 Silk page, or 10 Liquid glass + 7 Sunset scroll
-- Launch page, product reveal, bold tech: 1 Glass shatter, or 3 Flashlight
-- Playful, portfolio, photography, personal: 6 Photo trail, or 8 Follow text
-- Calm, wellness, nature, travel, story: 5 Pond ripple, or 4 Pour scroll
-- Publication, magazine, report, long read: 9 Book flip
-- Music, night, event, cinematic teaser: 7 Sunset scroll + 3 Flashlight
+- Luxury, editorial, fashion, studio, architecture: 2 Silk page, 10 Liquid glass + 7 Sunset scroll, or 13 Curtain type
+- Launch page, product reveal, bold tech: 1 Glass shatter, 11 Grain distortion, or 3 Flashlight
+- Playful, portfolio, photography, personal: 6 Photo trail, 8 Follow text, 12 Pixel bloom, or 14 Magnet pull
+- Calm, wellness, nature, travel, story: 5 Pond ripple, 4 Pour scroll, or 7 Sunset scroll
+- Publication, magazine, report, long read: 9 Book flip, 13 Curtain type, or 15 Pinned panels
+- Music, night, event, cinematic teaser: 7 Sunset scroll + 3 Flashlight, or 16 Chromatic smear
+- Work / case studies / projects: 15 Pinned panels + 6 Photo trail
 
 ## Approved merges
 
@@ -46,8 +53,10 @@ Per-effect build notes: `references/effects-01-10.md`.
 - 2 + 8: silk hero, headline letters trailing the cursor
 - 6 + 3: flashlight reveals a photo trail
 - 9 + 7: book pages darken as you read into the night
+- 13 + 14 + 7: curtain-type headline, magnet buttons, sunset scroll (quiet but premium)
+- 6 + 12 + 15: photo trail, pixel-bloom reveals, pinned horizontal strip (portfolio)
 
-Forbidden: 1 + 9 + 4 together, or any two scroll-hijacking effects (4 and 9) in one page.
+Forbidden: 1 + 9 + 4 together, any two scroll-hijacking effects (4, 9, 15) in one page, and any two shader effects (5, 11, 12, 16) — one WebGL canvas per page, maximum.
 
 ## Non-negotiables
 
@@ -73,3 +82,19 @@ Forbidden: 1 + 9 + 4 together, or any two scroll-hijacking effects (4 and 9) in 
 - tab hidden for 10s then back: no jump, no doubled speed
 - keyboard Tab reaches every link and the effect never eats focus
 - text is real text, not baked into a canvas, unless the effect requires it
+
+## Copy-paste prompts for the researched six
+
+**11 Grain distortion** — "Build a landing page whose images bend like wet film while you scroll: each image sits on a WebGL plane, and scroll velocity pushes a `sin(uv.x*PI)` bulge through its vertices that settles back to flat; lay a fine animated grain over everything at 6-10% opacity. Velocity, not position, drives the bend, so it relaxes to stillness when you stop."
+
+**12 Pixel bloom** — "Hero image resolves out of chunky pixels as it enters the viewport: sample the texture on a floored UV grid, lerp grid size from 40x24 to full resolution across scroll progress, and use a Bayer 4x4 threshold so the transition dithers instead of blurring."
+
+**13 Curtain type** — "Headline reveals line by line from behind an invisible mask: split into lines, clip each line, slide it up from `yPercent: 100` with a 0.06-0.08s stagger and `expo.out`, under a second total, and keep the real sentence in the accessibility tree."
+
+**14 Magnet pull** — "Buttons behave like magnets: within a ~120px radius the element offsets toward the cursor through a spring, the inner label offsets slightly less for depth, and on leave it springs back with a small overshoot. Nothing moves on touch devices."
+
+**15 Pinned panels** — "A project section pins to the viewport while a row of cards slides sideways with vertical scroll; each card's image settles as it centres, a progress bar tracks the strip, and on mobile it degrades to a native swipeable row."
+
+**16 Chromatic smear** — "Hovering a project smears its image like wet paint: each frame reads the previous frame, multiplies it down by 0.94, and adds a splat weighted by pointer velocity, then samples with a small RGB split so the trail decays rather than resetting."
+
+The owner's original ten prompts, verbatim, are in `PROMPT.md`.
